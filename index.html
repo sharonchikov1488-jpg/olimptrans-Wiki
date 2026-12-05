@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>База инструкций сотрудников</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#6b7485;--line:#e5e9f0;--accent:#315fce;--accent-soft:#edf2ff;--danger:#c43d4b;--shadow:0 8px 28px rgba(22,34,58,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:28px 24px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px}.logo{width:46px;height:46px;border-radius:14px;background:#eaf0ff;color:var(--accent);display:grid;place-items:center;font-size:23px}
+.brand h1{font-size:21px;margin:0;font-weight:750;letter-spacing:-.3px}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.top-actions{margin-left:auto;display:flex;gap:9px}.btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600}.btn:hover{background:#f8faff}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:#264fae}.btn.danger{color:var(--danger)}
+.search-wrap{position:relative;margin-bottom:22px}.search-wrap input{width:100%;height:54px;padding:0 18px 0 49px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);outline:none;font-size:15px}.search-wrap input:focus{border-color:#9bb2f4;box-shadow:0 0 0 3px #315fce18}.search-icon{position:absolute;left:18px;top:15px;color:#7a8497;font-size:20px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}.sidebar,.content-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.sidebar{padding:17px 12px}.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750;padding:0 10px 11px}.nav-item{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;background:transparent;padding:12px 10px;border-radius:10px;color:#344056;font-weight:600;margin:2px 0}.nav-item:hover{background:#f6f8fc}.nav-item.active{background:var(--accent-soft);color:var(--accent)}.nav-icon{width:24px;text-align:center;font-size:18px}.count{margin-left:auto;color:#8a93a3;font-size:12px;font-weight:500}.sidebar-bottom{border-top:1px solid var(--line);margin-top:12px;padding:14px 9px 2px;color:var(--muted);font-size:12px}
+.content-panel{min-height:510px;padding:25px}.content-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}.content-head h2{margin:0;font-size:23px;letter-spacing:-.4px}.content-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.content-head .btn{margin-left:auto;white-space:nowrap}
+.welcome{padding:10px 0 26px}.welcome h2{font-size:25px;margin:0 0 7px}.welcome p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.section-card{border:1px solid var(--line);border-radius:13px;padding:18px;text-align:left;background:#fff;transition:.15s;min-height:125px}.section-card:hover{border-color:#b9c9f5;transform:translateY(-1px);box-shadow:0 7px 20px #1c3b7610}.section-card .ico{font-size:23px;margin-bottom:11px}.section-card strong{display:block;font-size:15px}.section-card small{display:block;color:var(--muted);margin-top:4px}
+.empty{border:1px dashed #d6dce7;border-radius:13px;padding:36px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:30px;margin-bottom:8px}.empty strong{display:block;color:var(--text);margin-bottom:4px}
+.article-list{display:grid;gap:9px}.article-row{border:1px solid var(--line);border-radius:11px;padding:14px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;background:white}.article-row:hover{border-color:#b9c9f5;background:#fbfcff}.article-row .doc{font-size:20px;color:var(--accent)}.article-row strong{display:block}.article-row small{color:var(--muted)}.article-row .arrow{margin-left:auto;color:#9aa3b2}
+.article-view h1{font-size:27px;line-height:1.25;margin:0 0 8px}.article-meta{font-size:12px;color:var(--muted);margin-bottom:24px}.article-body{font-size:15px;line-height:1.7;overflow-wrap:anywhere}.article-body h2{font-size:21px;margin:24px 0 8px}.article-body h3{font-size:17px;margin:20px 0 7px}.article-body img{max-width:100%;height:auto;border-radius:10px}.article-body table{border-collapse:collapse;width:100%;margin:16px 0}.article-body td,.article-body th{border:1px solid #dfe4ec;padding:9px;text-align:left}.article-body th{background:#f3f6fb}.article-body blockquote{border-left:3px solid #8da7ed;margin:15px 0;padding:7px 14px;background:#f7f9ff;color:#4d5870}
+.backlink{border:0;background:none;color:var(--accent);font-weight:650;padding:0;margin:0 0 18px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}.tool{border:1px solid var(--line);background:white;border-radius:7px;padding:6px 9px;font-size:13px}.tool:hover{background:#f3f6fc}.editor-field{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;outline:none}.editor-field:focus{border-color:#9bb2f4}.editor-body{min-height:330px;border:1px solid var(--line);border-radius:10px;padding:14px;outline:none;background:white;line-height:1.65}.editor-body:focus{border-color:#9bb2f4}.editor-body:empty:before{content:"Начните писать инструкцию...";color:#a1a9b7}.form-grid{display:grid;gap:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.editor-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.editor-actions .right{display:flex;gap:8px}
+.notice{background:#f5f7fb;border-radius:9px;padding:10px 12px;color:var(--muted);font-size:12px;margin-top:16px}
+.modal-backdrop{position:fixed;inset:0;background:#11182766;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{background:#fff;border-radius:15px;padding:22px;width:min(460px,100%);box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 14px}.modal .field{margin:12px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#202a3b;color:white;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:10;font-size:13px}
+@media(max-width:760px){.app{padding:18px 14px 40px}.layout{grid-template-columns:1fr;gap:14px}.sidebar{padding:12px}.side-title{padding-bottom:7px}.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.nav-item{font-size:12px;padding:10px 7px;gap:6px}.count{font-size:11px}.sidebar-bottom{display:none}.content-panel{padding:18px;min-height:420px}.content-head h2{font-size:20px}.content-head{flex-wrap:wrap}.content-head .btn{margin-left:0}.cards{grid-template-columns:1fr}.top-actions .btn span{display:none}.brand h1{font-size:17px}.brand p{font-size:11px}.top-actions{gap:5px}.top-actions .btn{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">▤</div>
+  <div class="brand"><h1>База инструкций</h1><p>Внутренний справочник сотрудников</p></div>
+  <div class="top-actions"><button class="btn" id="homeBtn">⌂ <span>Главная</span></button><button class="btn primary" id="newBtn">＋ <span>Новая инструкция</span></button></div>
+</header>
+<div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Поиск по всем инструкциям..." autocomplete="off"></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-title">Разделы</div>
+    <div class="nav-list" id="nav"></div>
+    <div class="sidebar-bottom">Инструкции сохраняются в этом браузере на данном устройстве.</div>
+  </aside>
+  <main class="content-panel" id="main"></main>
+</div>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal"><h3 id="modalTitle">Новый раздел</h3><div class="field"><label for="sectionName">Название раздела</label><input class="editor-field" id="sectionName" maxlength="70" placeholder="Название раздела"></div><div class="modal-actions"><button class="btn" id="modalCancel">Отмена</button><button class="btn primary" id="modalSave">Сохранить</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DEFAULT_SECTIONS=[
+ {id:'rules',name:'Правила, алгоритмы, регламенты',icon:'☷'},
+ {id:'1c',name:'Работа в 1С',icon:'▣'},
+ {id:'etrn',name:'ЭТРН',icon:'▤'},
+ {id:'portals',name:'Работа на порталах клиентов',icon:'◎'}
+];
+const STORAGE_KEY='employee_instruction_library_v1';
+let data=loadData(),currentSection='all',currentArticle=null,editingId=null,modalMode='add',editingSectionId=null;
+function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.sections)&&Array.isArray(parsed.articles))return parsed;}}catch(e){}return {sections:DEFAULT_SECTIONS.map(x=>({...x})),articles:[]};}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
+function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2300)}
+function sectionName(id){return data.sections.find(s=>s.id===id)?.name||'Без раздела'}
+function renderNav(){
+ const nav=document.getElementById('nav');nav.innerHTML='';
+ const all=document.createElement('button');all.className='nav-item'+(currentSection==='all'?' active':'');all.innerHTML='<span class="nav-icon">⌂</span><span>Все инструкции</span><span class="count">'+data.articles.length+'</span>';all.onclick=()=>{currentSection='all';currentArticle=null;render()};nav.append(all);
+ data.sections.forEach(s=>{const b=document.createElement('button');b.className='nav-item'+(currentSection===s.id?' active':'');const n=data.articles.filter(a=>a.sectionId===s.id).length;b.innerHTML=`<span class="nav-icon">${esc(s.icon||'▤')}</span><span>${esc(s.name)}</span><span class="count">${n}</span>`;b.onclick=()=>{currentSection=s.id;currentArticle=null;document.getElementById('search').value='';render()};nav.append(b)});
+}
+function render(){renderNav();const q=document.getElementById('search').value.trim().toLowerCase();if(q){renderSearch(q);return;}if(currentArticle){renderArticle();return;}if(currentSection==='all'){renderHome();return;}renderSection(currentSection);}
+function renderHome(){
+ const main=document.getElementById('main');main.innerHTML=`<div class="welcome"><h2>Добро пожаловать в базу знаний</h2><p>Выберите тематический раздел или найдите нужную инструкцию через поиск.</p></div><div class="cards" id="cards"></div><div class="notice">Чтобы добавить материал, нажмите «Новая инструкция». Новые инструкции можно редактировать и перемещать между разделами.</div>`;
+ const cards=main.querySelector('#cards');data.sections.forEach(s=>{const n=data.articles.filter(a=>a.sectionId===s.id).length;const b=document.createElement('button');b.className='section-card';b.innerHTML=`<div class="ico">${esc(s.icon||'▤')}</div><strong>${esc(s.name)}</strong><small>${n} ${plural(n,['инструкция','инструкции','инструкций'])}</small>`;b.onclick=()=>{currentSection=s.id;render()};cards.append(b)});
+}
+function plural(n,forms){let n10=n%10,n100=n%100;return n100>=11&&n100<=14?forms[2]:n10===1?forms[0]:n10>=2&&n10<=4?forms[1]:forms[2]}
+function renderSection(id){
+ const s=data.sections.find(x=>x.id===id);if(!s){currentSection='all';renderHome();return}
+ const list=data.articles.filter(a=>a.sectionId===id).sort((a,b)=>b.updatedAt-a.updatedAt);
+ const main=document.getElementById('main');main.innerHTML=`<div class="content-head"><div><h2>${esc(s.name)}</h2><p>${list.length} ${plural(list.length,['инструкция','инструкции','инструкций'])}</p></div><button class="btn primary" id="sectionAdd">＋ Новая инструкция</button></div><div id="list"></div>`;
+ main.querySelector('#sectionAdd').onclick=()=>openEditor(null,id);
+ const holder=main.querySelector('#list');if(!list.length){holder.innerHTML='<div class="empty"><div class="big">▤</div><strong>В этом разделе пока нет инструкций</strong>Добавьте первую инструкцию, чтобы наполнить раздел.</div>';return;}holder.className='article-list';list.forEach(a=>holder.append(articleRow(a)));
+}
+function articleRow(a){const el=document.createElement('div');el.className='article-row';el.innerHTML=`<span class="doc">▤</span><div><strong>${esc(a.title)}</strong><small>Обновлено: ${new Date(a.updatedAt).toLocaleDateString('ru-RU')}</small></div><span class="arrow">›</span>`;el.onclick=()=>{currentArticle=a.id;render()};return el}
+function renderSearch(q){
+ const results=data.articles.filter(a=>(a.title+' '+a.content+' '+sectionName(a.sectionId)).toLowerCase().includes(q)).sort((a,b)=>b.updatedAt-a.updatedAt);
+ const main=document.getElementById('main');main.innerHTML=`<div class="content-head"><div><h2>Результаты поиска</h2><p>По запросу «${esc(q)}» найдено: ${results.length}</p></div></div><div id="results"></div>`;
+ const holder=main.querySelector('#results');if(!results.length){holder.innerHTML='<div class="empty"><div class="big">⌕</div><strong>Ничего не найдено</strong>Попробуйте изменить поисковый запрос.</div>';return;}holder.className='article-list';results.forEach(a=>{const row=articleRow(a);row.querySelector('small').textContent=sectionName(a.sectionId)+' · '+new Date(a.updatedAt).toLocaleDateString('ru-RU');holder.append(row)});
+}
+function renderArticle(){
+ const a=data.articles.find(x=>x.id===currentArticle);if(!a){currentArticle=null;render();return}
+ const main=document.getElementById('main');main.innerHTML=`<button class="backlink" id="back">← Назад к разделу</button><div class="content-head"><div><div class="article-meta">${esc(sectionName(a.sectionId))} · Обновлено ${new Date(a.updatedAt).toLocaleDateString('ru-RU')}</div><h1>${esc(a.title)}</h1></div><button class="btn" id="edit">✎ Изменить</button></div><article class="article-body">${a.content||''}</article>`;
+ main.querySelector('#back').onclick=()=>{currentArticle=null;render()};main.querySelector('#edit').onclick=()=>openEditor(a.id);
+}
+function openEditor(id,preferredSection){
+ editingId=id;const a=id?data.articles.find(x=>x.id===id):null;const main=document.getElementById('main');
+ const opts=data.sections.map(s=>`<option value="${esc(s.id)}" ${((a?.sectionId||preferredSection||data.sections[0]?.id)===s.id)?'selected':''}>${esc(s.name)}</option>`).join('');
+ main.innerHTML=`<button class="backlink" id="cancelTop">← Назад</button><div class="content-head"><div><h2>${id?'Редактирование инструкции':'Новая инструкция'}</h2><p>Заполните заголовок и добавьте содержимое.</p></div></div>
+ <div class="form-grid"><div class="field"><label for="articleTitle">Название инструкции</label><input id="articleTitle" class="editor-field" maxlength="180" placeholder="Например: Как оформить заказ в 1С" value="${esc(a?.title||'')}"></div><div class="field"><label for="articleSection">Раздел</label><select id="articleSection" class="editor-field">${opts}</select></div><div class="field"><label>Содержание инструкции</label><div class="toolbar">
+ <button class="tool" data-cmd="bold"><b>Ж</b></button><button class="tool" data-cmd="italic"><i>К</i></button><button class="tool" data-cmd="underline"><u>Ч</u></button><button class="tool" data-block="h2">Заголовок</button><button class="tool" data-block="h3">Подзаголовок</button><button class="tool" data-cmd="insertUnorderedList">• Список</button><button class="tool" data-cmd="insertOrderedList">1. Список</button><button class="tool" id="linkBtn">↗ Ссылка</button><button class="tool" id="imageBtn">▧ Картинка</button><button class="tool" id="tableBtn">▦ Таблица</button></div><div id="editor" class="editor-body" contenteditable="true" spellcheck="true">${a?.content||''}</div><input type="file" id="imageFile" accept="image/*" hidden></div></div>
+ <div class="editor-actions"><div>${id?'<button class="btn danger" id="deleteArticle">Удалить</button>':''}</div><div class="right"><button class="btn" id="cancel">Отмена</button><button class="btn primary" id="saveArticle">Сохранить инструкцию</button></div></div>
+ <div class="notice">Изображения вставляются в текст инструкции. Для лучшей скорости работы используйте изображения разумного размера.</div>`;
+ main.querySelector('#cancelTop').onclick=()=>{currentArticle=id||null;render()};main.querySelector('#cancel').onclick=()=>{currentArticle=id||null;render()};
+ main.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);main.querySelector('#editor').focus()});
+ main.querySelectorAll('[data-block]').forEach(b=>b.onclick=()=>{document.execCommand('formatBlock',false,b.dataset.block);main.querySelector('#editor').focus()});
+ main.querySelector('#linkBtn').onclick=()=>{const url=prompt('Введите адрес ссылки (https://...)');if(url){document.execCommand('createLink',false,url);main.querySelector('#editor').focus()}};
+ main.querySelector('#imageBtn').onclick=()=>main.querySelector('#imageFile').click();
+ main.querySelector('#imageFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){toast('Файл больше 2 МБ. Уменьшите изображение перед загрузкой.');e.target.value='';return;}const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});insertHtml(`<p><img src="${dataUrl}" alt="${esc(file.name)}"></p>`);e.target.value=''};
+ main.querySelector('#tableBtn').onclick=()=>{const rows=Math.min(10,Math.max(1,parseInt(prompt('Количество строк', '3'))||3));const cols=Math.min(8,Math.max(1,parseInt(prompt('Количество столбцов','2'))||2));let t='<table><tbody>';for(let r=0;r<rows;r++){t+='<tr>';for(let c=0;c<cols;c++)t+=r===0?'<th>Заголовок</th>':'<td>Текст</td>';t+='</tr>'}t+='</tbody></table><p></p>';insertHtml(t)};
+ function insertHtml(html){main.querySelector('#editor').focus();document.execCommand('insertHTML',false,html)}
+ main.querySelector('#saveArticle').onclick=()=>{const title=main.querySelector('#articleTitle').value.trim(),content=main.querySelector('#editor').innerHTML.trim(),sectionId=main.querySelector('#articleSection').value;if(!title){toast('Введите название инструкции');main.querySelector('#articleTitle').focus();return;}if(!content||content==='<br>'){toast('Добавьте текст инструкции');return;}const now=Date.now();if(id){const item=data.articles.find(x=>x.id===id);Object.assign(item,{title,content,sectionId,updatedAt:now})}else{const item={id:uid(),title,content,sectionId,createdAt:now,updatedAt:now};data.articles.push(item);currentArticle=item.id;}saveData();toast('Инструкция сохранена');render()};
+ if(id)main.querySelector('#deleteArticle').onclick=()=>{if(confirm('Удалить эту инструкцию?')){data.articles=data.articles.filter(x=>x.id!==id);saveData();currentArticle=null;toast('Инструкция удалена');render()}};
+}
+document.getElementById('newBtn').onclick=()=>openEditor(null,currentSection!=='all'?currentSection:null);
+document.getElementById('homeBtn').onclick=()=>{currentSection='all';currentArticle=null;document.getElementById('search').value='';render()};
+document.getElementById('search').addEventListener('input',()=>{currentArticle=null;render()});
+render();
+</script>
+</body>
+</html>
